@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: white;
+      margin: 0;
+    }
+    .quote {
+      font-size: 1.2em;
+      font-style: italic;
+      border-left: 3px solid black;
+      padding-left: 10px;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quote" id="quote">Loading...</div>
+  <script>
+    async function fetchQuote() {
+      let res = await fetch("https://zenquotes.io/api/today");
+      let data = await res.json();
+      document.getElementById("quote").innerText = `"${data[0].q}" — ${data[0].a}`;
+    }
+    fetchQuote();
+  </script>
+</body>
+</html>
